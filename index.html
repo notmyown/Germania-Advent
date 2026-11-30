@@ -171,6 +171,9 @@
     }
 
     .door-front {
+      flex-direction: column;
+      gap: 2px;
+      padding: 4px;
       background: radial-gradient(ellipse at 35% 20%, #cf334b 0%, #a51732 52%, #55111f 100%);
     }
 
@@ -185,6 +188,17 @@
       background: radial-gradient(circle at top, #fdf6e3 0%, #f5e3c7 40%, #e7cba4 100%);
       transform: rotateY(90deg);
       padding: 4px;
+    }
+
+    .door-appointment {
+      max-width: 100%;
+      color: #ffe082;
+      font-size: 0.7rem;
+      line-height: 1.2;
+      text-align: center;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+      text-shadow: 0 1px 2px #36060d;
     }
 
     .door-inner img {
@@ -349,6 +363,19 @@
       : "";
     const IMAGE_BASE_PATH = "./" + CURRENT_YEAR + "/" + TEAM_PATH;
     const TOTAL_DOORS = 24;
+    // Team aus der URL, darunter Dezembertag und Termintext
+    const APPOINTMENTS_BY_TEAM = {
+      dm: {
+        1: "Training Kunstrasen",
+        3: "Training Kunstrasen",
+        7: "Ligaspiel: Germania Halberstadt",
+        19: "Hallenkreismeisterschaft",
+      },
+      ef: {},
+    };
+    const APPOINTMENTS = Object.hasOwn(APPOINTMENTS_BY_TEAM, PARAM_TEAM)
+      ? APPOINTMENTS_BY_TEAM[PARAM_TEAM]
+      : {};
     const COOKIE_NAME = "adventOpenedDoors";
     const ORDER_COOKIE_NAME = "adventDoorOrder";
 
@@ -492,6 +519,14 @@
       numberSpan.className = "door-number";
       numberSpan.textContent = i;
       front.appendChild(numberSpan);
+
+      const appointment = APPOINTMENTS[i];
+      if (appointment) {
+        const label = document.createElement("span");
+        label.className = "door-appointment";
+        label.textContent = appointment;
+        front.appendChild(label);
+      }
 
       const inner = document.createElement("div");
       inner.className = "door-inner";
