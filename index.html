@@ -13,7 +13,6 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #345d3d 0%, #123023 40%, #050b10 100%);
       color: #fff;
       min-height: 100vh;
       display: flex;
@@ -22,9 +21,6 @@
       padding: 10px 10px 20px;
       position: relative;
       overflow-x: hidden;
-    }
-
-    body.dm-background {
       background-color: #050d20;
       background-image:
         radial-gradient(ellipse at 50% 47%, #071329 12%, transparent 68%),
@@ -37,7 +33,7 @@
       background-size: cover;
     }
 
-    body.dm-background::before {
+    body::before {
       content: "";
       position: fixed;
       inset: 0;
@@ -51,8 +47,8 @@
       opacity: 0.34;
     }
 
-    body.dm-background h1,
-    body.dm-background .subtitle {
+    h1,
+    .subtitle {
       position: relative;
       text-shadow: 0 2px 7px #050d20;
     }
@@ -352,7 +348,6 @@
       ? encodeURIComponent(PARAM_TEAM) + "/"
       : "";
     const IMAGE_BASE_PATH = "./" + CURRENT_YEAR + "/" + TEAM_PATH;
-    document.body.classList.toggle("dm-background", PARAM_TEAM === "dm");
     const TOTAL_DOORS = 24;
     const COOKIE_NAME = "adventOpenedDoors";
     const ORDER_COOKIE_NAME = "adventDoorOrder";
